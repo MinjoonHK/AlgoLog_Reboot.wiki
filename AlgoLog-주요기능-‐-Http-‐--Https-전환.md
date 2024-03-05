@@ -1,62 +1,43 @@
-
-### 1. IAM 역할 만들기
-
-```
-1.Role탭 클릭
-
-2.Create Role
-
-3.Trusted Entity Type 에서 AWS Service 선택, Used Case 는 EC2 선택
-
-4.Permissions Policy 에선 아래 3가지 추가
--AWSElasticBeanstalkWebTier
--AWSElasticBeanstalkWorkerTier
--AWSElasticBeanstalkMulticontainerDocker
-
-5. 추후 다시 사용하기 위해 이름은 aws-elasticbeanstalk-ec2-role 로 지정
-```
-
-### 2. 두번째 IAM 역할 만들기
+### 1. 구매한 도메인에 ACM으로 SSL 인증서 발급받기
 
 ```
-1. AWS Service 선택, Used Case 는 Elastic Beanstalk
+1. Certificate Manager 검색
 
-2. Permissions Policy 에선 아래 2가지 추가
--AWSElasticBeanstalkEnhancedHealth
--AWSElasticBeanstalkService
+2. Request Certificate 클릭
 
-3. 추후 다시 사용하기 위해 이름은 aws-elasticbeanstalk-service-role 로 지정
+3. 구매한 도메인 이름 입력후 나머지는 기본값으로 저장
+
+4. List Certificate 으로 이동후 발급받은 인증서 클릭
+
+5. CNAME value 값으로 구매한 도메인에 CNAME 레코드 추가
 
 ```
 
-
-### 3.Elastic Beanstalk 에 배포하기 1단계
+### 2. Load balancer 설정하기
 
 ```
-1. npm run build 로 프로젝트 빌드하기
+1. Elastic Beanstalk 검색후 Configuration 탭 선택
 
-2. Elastic Beanstalk 검색
+2. Instance and Traffic Scaling 탭에서 Edit 클릭
 
-3. 필수 작성항목 작성
-- 이름: ExampleProject
-- 플랫폼: 프로젝트 환경 (Ex. Nodejs v18)
-
-4. Application Code 탭에서
-- Upload your Code 선택
-- Version Label 작성 (Ex: Version1.0)
-- build 한 파일 .zip 으로 압축해서 업로드
-- preset 은 Single Instance 선택 (Free tier)
+3. Listeners 탭에서 아래와 같이 리스너 추가
+-Listener port : 443
+-Listener protocol: Https
+-SSL certificate: ACM을 통해 발급받은 SSL 인증서 선택
+-Default process: default
 
 ```
 
-### 4. Elastic Beanstalk 배포 2단계
-
-Service Access 설정
-![image](https://github.com/MinjoonHK/AlgoLog/assets/108560916/7944138c-7bf6-49b0-af2b-8b05b340648a)
 
 
-### 5. Elastic Beanstalk 배포 3단게
+### 3. 도메인에 A레코드 추가
 
 ```
-나머지는 전부 Default Setting 으로 설정
+1. Elastic Beanstalk 검색후 임시 도메인 주소 복사
+- 예(프로젝트이름-env.eba-kz4fbkag.ap-northeast-2.elasticbeanstalk.com)
+
+2. 구매한 도메인에 위 주소를 이용한 A레코드 추가
+
+3. Route 53 을 이용할 경우 Alias to Elastic Beanstalk 선택
+
 ```
