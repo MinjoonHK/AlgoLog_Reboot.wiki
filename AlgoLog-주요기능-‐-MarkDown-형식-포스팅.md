@@ -21,15 +21,25 @@
 </details>
 
 <details>
-<summary>포스팅-Python</summary>
+<summary>포스팅-js</summary>
 
 ![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/db1ae35f-9bc5-4911-97e7-59fc8b13d7bd)
 
 </details>
 
+<details>
+<summary>글쓰기</summary>
+
+![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/9e770214-b198-4c6e-a0ce-270a8fb62b78)
+
+</details>
+
+
+
+
 #### 💻Code
 <details>
-<summary>포스팅-Python</summary>
+<summary>richTextEditor.tsx</summary>
 
 ```tsx
 import { MDEditorProps } from "@uiw/react-md-editor";
