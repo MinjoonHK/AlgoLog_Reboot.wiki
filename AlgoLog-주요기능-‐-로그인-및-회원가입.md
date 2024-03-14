@@ -1,6 +1,6 @@
 ## 📌설명
 
-항상 jwt 방식으로 로그인을 구현해왔었는데 Next.js 프로젝트를 진행하며 NextAuth 라는 라이브러리에 대해 알게되어 이번 프로젝트에 적용해 보았습니다.<br/> NextAuth 라이브러리는 jwt,session,그리고 다양한 웹사이트의 oAtuh 기능을 제공하는 강력한 라이브러리 입니다.<br/> 이 프로젝트에서는 jwt 방식 로그인과 네이버, 구글, 깃헙의 oAuth 기능을 추가하였습니다. 주의해야할 점은 NextAuth 를 사용할 경우 baseURL 이 localhost:3000 으로 지정되어있어 배포후 oAuth 사용시 localhost 로 리다이렉트 되어 오류가 발생할수 있습니다.<br/> 이를 해결하기 위해 NextAuth 공식 문서에서 추천하는 방법인 .env 환경변수 설정 파일에 NEXTAUTH_URL = "https://algorithmlog.com" 을 추가하여 문제를 해결할수 있었습니다.
+항상 jwt 방식으로 로그인을 구현해왔었는데 Next.js 프로젝트를 진행하며 NextAuth 라는 라이브러리에 대해 알게되어 이번 프로젝트에 적용해 보았습니다.<br/> NextAuth 라이브러리는 jwt,session,그리고 다양한 웹사이트의 oAtuh 기능을 제공하는 <br/>강력한 라이브러리 입니다. 이 프로젝트에서는 jwt 방식 로그인과 네이버, 구글, 깃헙의 oAuth 기능을 추가하였습니다. 주의해야할 점은 NextAuth 를 사용할 경우 baseURL 이 localhost:3000 으로 지정되어있어 배포후 oAuth 사용시 localhost 로 리다이렉트 되어 오류가 발생할수 <br/>있습니다.<br/> 이를 해결하기 위해 NextAuth 공식 문서에서 추천하는 방법인 .env 환경변수 설정 파일에 NEXTAUTH_URL = "https://algorithmlog.com" 을 추가하여 문제를 해결할수 있었습니다.
 
 ### 🎨이미지
 <details>
