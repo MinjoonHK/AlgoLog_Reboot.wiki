@@ -188,7 +188,9 @@ export default async function handler(req, res) {
 
 <details>
 <summary>.env NEXTAUTH_URL 추가</summary>
+
 ```
 NEXTAUTH_URL = 홈페이지 URL
 ```
+
 </details>
