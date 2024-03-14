@@ -1,115 +1,184 @@
 ## 📌설명
 
-알고리즘 풀이 업로드를 위해 마크다운 형식의 업로드가 필요하였습니다.<br/> 이를 구현하기 richTextEditor 라이브러리를 사용하였습니다.<br/>
-하지만 텍스트 에디터는 글 작성시에만 마크다운 문법이 적용될뿐 정작 포스팅 되었을때는 마크다운 형식이 적용되지 않았습니다.<br/>
-포스팅 되었을때 사용자가 작성한 마크다운 문법 그대로를 보여주기 위해 remark-fgm, react-markdown 라이브러리를 사용하였습니다.<br/> 다양한 플러그인을 통하여 코드블럭 내부의 구문강조(Syntax Highilighting) 및 HTML <br/>문법, 숫자, 테이블등 사용자 선택의 폭을 넓혔습니다.
-
+항상 jwt 방식으로 로그인을 구현해왔었는데 Next.js 프로젝트를 진행하며 NextAuth 라는 라이브러리에 대해 알게되어 이번 프로젝트에 적용해 보았습니다. NextAuth 라이브러리는 jwt,session,그리고 다양한 웹사이트의 oAtuh 기능을 제공하는 강력한 라이브러리 입니다. 이 프로젝트에서는 jwt 방식 로그인과 네이버, 구글, 깃헙의 oAuth 기능을 추가하였습니다. 주의해야할 점은 NextAuth 를 사용할 경우 baseURL 이 localhost:3000 으로 지정되어있어 배포후 oAuth 사용시 localhost 로 리다이렉트 되어 오류가 발생할수 있습니다. 이를 해결하기 위해 NextAuth 공식 문서에서 추천하는 방법인 .env 환경변수 설정 파일에 NEXTAUTH_URL = "https://algorithmlog.com" 을 추가하여 문제를 해결할수 있었습니다
 
 ### 🎨이미지
 <details>
-<summary>포스팅-Java</summary>
+<summary>로그인</summary>
 
-![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/1c1ab17b-8d15-448b-b654-f39c5033a01d)
-
-</details>
-
-<details>
-<summary>포스팅-Python</summary>
-
-![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/345bed30-02cc-46f1-ad49-73d9dc4fc5f9)
+![algolog_login](https://github.com/MinjoonHK/Management_system/assets/108560916/1f004ad3-1402-4667-b172-553104b1c79c)
 
 </details>
 
 <details>
-<summary>포스팅-js</summary>
+<summary>회원가입</summary>
 
-![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/db1ae35f-9bc5-4911-97e7-59fc8b13d7bd)
-
-</details>
-
-<details>
-<summary>글쓰기</summary>
-
-![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/9e770214-b198-4c6e-a0ce-270a8fb62b78)
+![algolog_signin](https://github.com/MinjoonHK/Management_system/assets/108560916/fba8f10d-04b7-48f5-aee0-a47a8f753adf)
 
 </details>
-
-
 
 
 #### 💻Code
 <details>
-<summary>richTextEditor.tsx</summary>
+<summary>[...nextauth].ts</summary>
 
-```tsx
-import { MDEditorProps } from "@uiw/react-md-editor";
-import dynamic from "next/dynamic";
-import "@uiw/react-md-editor/markdown-editor.css";
-import "@uiw/react-markdown-preview/markdown.css";
+```ts
+import NextAuth from "next-auth";
+import GoogleProvider from "next-auth/providers/google";
+import GithubProvider from "next-auth/providers/github";
+import NaverProvider from "next-auth/providers/naver";
+import { MongoDBAdapter } from "@next-auth/mongodb-adapter";
+import CredentialsProvider from "next-auth/providers/credentials";
+import connectDB from "@/database/db";
+import bcrypt from "bcrypt";
 
-const MDEditor = dynamic<MDEditorProps>(() => import("@uiw/react-md-editor"), {
-  ssr: false,
-});
+const {
+  GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_SECRET,
+  GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET,
+  NAVER_CLIENT_ID,
+  NAVER_CLIENT_SECRET,
+  NEXTAUTH_SECRET,
+} = process.env;
 
-export type EditorProps = MDEditorProps;
+export const authOptions: any = {
+  /**oAuth 옵션들 */
+  providers: [
+    GithubProvider({
+      clientId: GITHUB_CLIENT_ID || "",
+      clientSecret: GITHUB_CLIENT_SECRET || "",
+    }),
+    GoogleProvider({
+      clientId: GOOGLE_CLIENT_ID || "",
+      clientSecret: GOOGLE_CLIENT_SECRET || "",
+    }),
+    NaverProvider({
+      clientId: NAVER_CLIENT_ID || "",
+      clientSecret: NAVER_CLIENT_SECRET || "",
+    }),
 
-export const Editor = ({ ...rest }: MDEditorProps) => {
-  return <MDEditor {...rest} />;
+    CredentialsProvider({
+      name: "Credentials",
+
+      credentials: {
+        email: {
+          label: "useremail",
+          type: "text",
+        },
+        password: { label: "Password", type: "password" },
+      },
+
+      async authorize(credentials) {
+        let db = (await connectDB).db("algolog");
+        if (credentials != undefined) {
+          let user = await db
+            .collection("users")
+            .findOne({ email: credentials.email });
+          if (!user) {
+            return null;
+          }
+          const pwcheck = await bcrypt.compare(
+            credentials.password,
+            user.password
+          );
+          if (!pwcheck) {
+            console.log("비밀번호가 틀렸습니다");
+            return null;
+          }
+          return user;
+        }
+      },
+    }),
+  ],
+
+  session: {
+    strategy: "jwt",
+    maxAge: 30 * 24 * 60 * 60, //30일
+  },
+
+  /** 로그인후 리다이렉트 */
+  callbacks: {
+    async redirect({ url, baseUrl }) {
+      if (url.startsWith("/")) return `${baseUrl}${url}`;
+      else if (new URL(url).origin === baseUrl) return url;
+      return baseUrl;
+    },
+
+    jwt: async ({ token, user }) => {
+      if (user) {
+        token.user = {};
+        token.user.name = user.name;
+        token.user.email = user.email;
+      }
+      return token;
+    },
+
+    session: async ({ session, token }) => {
+      session.user = token.user;
+      return session;
+    },
+    async signIn() {
+      const isAllowedToSignIn = true;
+      if (isAllowedToSignIn) {
+        return true;
+      } else {
+        return false;
+      }
+    },
+  },
+  pages: {
+    signIn: "/auth/login",
+  },
+
+  /** 유저정보 자동저장 */
+  adapter: MongoDBAdapter(connectDB),
+  secret: NEXTAUTH_SECRET,
 };
+
+export default NextAuth(authOptions);
+
 
 
 ```
 
 </details>
 
-
 <details>
-<summary>markDownContent.tsx</summary>
+<summary>회원가입</summary>
 
-```tsx
-"use client";
+```ts
+import connectDB from "@/database/db";
+import bcrypt from "bcrypt";
 
-import React from "react";
-import MarkDown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeRaw from "rehype-raw";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import "katex/dist/katex.min.css";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism";
+export default async function handler(req, res) {
+  const db = (await connectDB).db("algolog");
+  if (req.method == "POST") {
+    let hashedPassword = await bcrypt.hash(req.body.password, 10);
+    let insertUserInfo = {
+      ...req.body,
+      name: req.body.username,
+      password: hashedPassword,
+      createdAt: new Date(),
+      exitedAt: null,
+    };
 
-const markDownComponents: object = {
-  code(props) {
-    const { children, className, node, ...rest } = props;
-    const match = /language-(\w+)/.exec(className || "");
-    return match ? (
-      <SyntaxHighlighter
-        {...rest}
-        PreTag="div"
-        children={String(children).replace(/\n$/, "")}
-        language={match[1]}
-        style={dracula}
-      />
-    ) : (
-      <code {...rest} className={className}>
-        {children}
-      </code>
-    );
-  },
-};
+    const checkUserExist = await db
+      .collection("users")
+      .findOne({ email: req.body.email });
+    if (checkUserExist) {
+      return res
+        .status(400)
+        .json({ message: "이미 가입한 이메일입니다", code: "4001" });
+    }
 
-export default function MarkDownPost(props) {
-  return (
-    <div>
-      <MarkDown
-        components={markDownComponents}
-        rehypePlugins={[rehypeRaw, rehypeKatex]}
-        remarkPlugins={[remarkGfm, remarkMath]}
-        children={props.result}
-      ></MarkDown>
-    </div>
-  );
+    const result = await db.collection("users").insertOne(insertUserInfo);
+    if (result) {
+      return res
+        .status(200)
+        .json({ message: "회원가입이 완료되었습니다", code: "4000" });
+    }
+  }
 }
 
 ```
