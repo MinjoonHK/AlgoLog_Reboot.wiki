@@ -13,11 +13,50 @@
 
 </details>
 
+<details>
+<summary>포스팅-Python</summary>
+
+![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/345bed30-02cc-46f1-ad49-73d9dc4fc5f9)
+
+</details>
+
+<details>
+<summary>포스팅-Python</summary>
+
+![image](https://github.com/MinjoonHK/AlgoLog_Reboot/assets/108560916/db1ae35f-9bc5-4911-97e7-59fc8b13d7bd)
+
+</details>
+
 #### 💻Code
+<details>
+<summary>포스팅-Python</summary>
+
+```tsx
+import { MDEditorProps } from "@uiw/react-md-editor";
+import dynamic from "next/dynamic";
+import "@uiw/react-md-editor/markdown-editor.css";
+import "@uiw/react-markdown-preview/markdown.css";
+
+const MDEditor = dynamic<MDEditorProps>(() => import("@uiw/react-md-editor"), {
+  ssr: false,
+});
+
+export type EditorProps = MDEditorProps;
+
+export const Editor = ({ ...rest }: MDEditorProps) => {
+  return <MDEditor {...rest} />;
+};
+
+
+```
+
+</details>
+
+
 <details>
 <summary>markDownContent.tsx</summary>
 
-```
+```tsx
 "use client";
 
 import React from "react";
