@@ -24,5 +24,5 @@ npm run fast
 커맨드를 통해 실행하면 훨씬 쾌적해진 dev 서버 환경을 경험할수 있습니다.
 
 <a href="https://nextjs.org/docs/app/api-reference/next-config-js/turbo">
-  Next.js 오피셜 사이트 TurboPack 설명
+  Next.js 공식 사이트 TurboPack 설명
   </a>
