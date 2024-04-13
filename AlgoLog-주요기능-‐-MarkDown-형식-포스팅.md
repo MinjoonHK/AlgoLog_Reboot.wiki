@@ -2,7 +2,7 @@
 
 알고리즘 풀이 업로드를 위해 마크다운 형식의 업로드가 필요하였습니다.<br/> 이를 구현하기 richTextEditor 라이브러리를 사용하였습니다.<br/>
 하지만 텍스트 에디터는 글 작성시에만 마크다운 문법이 적용될뿐 정작 포스팅 되었을때는 마크다운 형식이 적용되지 않았습니다.<br/>
-포스팅 되었을때 사용자가 작성한 마크다운 문법 그대로를 보여주기 위해 remark-fgm, react-markdown 라이브러리를 사용하였습니다.<br/> 다양한 플러그인을 통하여 코드블럭 내부의 구문강조(Syntax Highilighting) 및 HTML <br/>문법, 숫자, 테이블등 사용자 선택의 폭을 넓혔습니다.
+포스팅 되었을때 사용자가 작성한 마크다운 문법 그대로를 보여주기 위해 remark-fgm, react-markdown 라이브러리를 사용하였습니다.<br/> 다양한 플러그인을 통하여 코드블럭 내부의 구문강조(Syntax Highilighting) 및 HTML문법, 숫자, 테이블등 사용자 선택의 폭을 넓혔습니다.
 
 
 ### 🎨이미지
@@ -36,8 +36,7 @@
 
 
 
-
-#### 💻Code
+### 💻Code
 <details>
 <summary>richTextEditor.tsx</summary>
 
